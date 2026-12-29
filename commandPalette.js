@@ -12,11 +12,14 @@ $( document ).ready( function() {
 
 		let links = document.querySelectorAll( '.vector-menu-content a' );
 		links.forEach( link => {
+
+			const shortcutRegex = /\[.*\]/; // match keyboard shortcuts in square brackets
 		
 			// TODO: add appearance menu
 			let item = {
 				label: link.textContent.trim(),
-				description: link.getAttribute('title'),
+				description: link.getAttribute('title')?.replace( shortcutRegex, '' ),
+				supportingText: link.getAttribute('title')?.match( shortcutRegex )?.[0] || '',
 				value: link,
 				priority: 0
 			};
@@ -37,7 +40,7 @@ $( document ).ready( function() {
 			
 			// Twinkle menu
 			if ( link.closest( '#p-twinkle' ) ) {
-				item.supportingText = '(Twinkle)';
+				item.label += ' (Twinkle)';
 			}
 
 			if ( link.parentElement.classList.contains( 'interlanguage-link' ) ) {
@@ -177,14 +180,6 @@ $( document ).ready( function() {
 							commandItems.forEach( item => {
 								if ( item.description?.toLowerCase().includes( searchValue ) ) {
 									// if the description matches but the label doesn't, add it to the bottom of the list
-									if ( !filteredCommands.includes( item ) ) {
-										filteredCommands.push( item );
-									}
-								}
-							} );
-							commandItems.forEach( item => {
-								if ( item.supportingText?.toLowerCase().includes( searchValue ) ) {
-									// if the supporting text matches but the label doesn't, add it to the bottom of the list
 									if ( !filteredCommands.includes( item ) ) {
 										filteredCommands.push( item );
 									}
