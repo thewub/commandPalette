@@ -15,7 +15,6 @@ $( document ).ready( function() {
 
 			const shortcutRegex = /\[.*\]/; // match keyboard shortcuts in square brackets
 		
-			// TODO: add appearance menu
 			let item = {
 				label: link.textContent.trim(),
 				description: link.getAttribute('title')?.replace( shortcutRegex, '' ),
@@ -59,6 +58,26 @@ $( document ).ready( function() {
 				priority: 1
 			};
 			commandItems.push( item );
+		}
+		
+		// Vector 2022 appearance menu (text size, width, color)
+		let appearanceMenus = document.querySelectorAll( '#vector-appearance .vector-menu' );
+		if ( appearanceMenus ) {
+			appearanceMenus.forEach( menu => {
+				let heading = menu.querySelector( '.vector-menu-heading' ).textContent.trim();
+				let inputs = menu.querySelectorAll( 'input' );
+				inputs.forEach( input => {
+					let text = input.labels[0].textContent.trim();
+					let item = {
+						label: `${heading} - ${text}`,
+						description: 'Vector appearance settings',
+						value: input,
+						priority: 1
+					};
+					commandItems.push( item );
+					console.log( item );
+				} );
+			} );
 		}
 
 		commandItems.sort( ( a, b ) => b.priority - a.priority ); // sort by priority
@@ -195,7 +214,7 @@ $( document ).ready( function() {
 					if ( value ) {
 						
 						// Special tracking for Donate link since I'm curious :)
-						if ( value.href.startsWith( 'https://donate.wikimedia.org/' ) ) {
+						if ( value.href && value.href.startsWith( 'https://donate.wikimedia.org/' ) ) {
 							value.href += '&wmf_key=commandPalette';
 						}
 
