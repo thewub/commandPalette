@@ -24,7 +24,7 @@ $( document ).ready( function() {
 				priority: 0
 			};
 
-			if ( commandItems.some( i => i.label === item.label ) ) {
+			if ( commandItems.some( i => i.label === item.label && i.description === item.description ) ) {
 				// skip duplicates (e.g. Watch in the page actions and in the page menu)
 				return;
 			}
