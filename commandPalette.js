@@ -104,8 +104,8 @@ $( document ).ready( function() {
 					];
 					item.description = metadata.join( ' · ' );
 				} else {
-					// get first bit of content after the heading
-					let contentEl = headingEl.parentElement.parentElement.querySelector( ':scope > p' );
+					// get first bit of content in the section
+					let contentEl = headingEl.closest( 'section' ).querySelector( ':scope > p' );
 					if ( contentEl ) {
 						item.description = contentEl.textContent.trim().substring( 0, 100 );
 						item.hideDescriptionOverflow = true;
@@ -114,9 +114,6 @@ $( document ).ready( function() {
 			} catch ( e ) {
 				// couldn't find metadata, not a big deal
 			}
-
-			// Maybe add: getting first bit of content ?
-			// document.querySelector('.mw-heading ~ p').textContent.substring(0, 100);
 
 			sectionItems.push( item );
 		} );
