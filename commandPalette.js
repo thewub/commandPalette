@@ -76,7 +76,6 @@ $( document ).ready( function() {
 							priority: 1
 						};
 						commandItems.push( item );
-						console.log( item );
 					}
 				} );
 			} );
