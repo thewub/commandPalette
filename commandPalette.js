@@ -105,8 +105,7 @@ $( document ).ready( function() {
 					item.description = metadata.join( ' · ' );
 				} else {
 					// get first bit of content after the heading
-					// TODO: don't add this for a heading immediately followed by a subheading
-					let contentEl = headingEl.parentElement.parentElement.querySelector( 'p' );
+					let contentEl = headingEl.parentElement.parentElement.querySelector( ':scope > p' );
 					if ( contentEl ) {
 						item.description = contentEl.textContent.trim().substring( 0, 100 );
 						item.hideDescriptionOverflow = true;
