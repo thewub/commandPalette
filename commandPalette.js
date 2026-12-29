@@ -67,15 +67,17 @@ $( document ).ready( function() {
 				let heading = menu.querySelector( '.vector-menu-heading' ).textContent.trim();
 				let inputs = menu.querySelectorAll( 'input' );
 				inputs.forEach( input => {
-					let text = input.labels[0].textContent.trim();
-					let item = {
-						label: `${heading} - ${text}`,
-						description: 'Vector appearance settings',
-						value: input,
-						priority: 1
-					};
-					commandItems.push( item );
-					console.log( item );
+					if ( !input.disabled ) {
+						let text = input.labels[0].textContent.trim();
+						let item = {
+							label: `${heading} - ${text}`,
+							description: 'Vector appearance settings',
+							value: input,
+							priority: 1
+						};
+						commandItems.push( item );
+						console.log( item );
+					}
 				} );
 			} );
 		}
