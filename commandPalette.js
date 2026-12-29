@@ -91,11 +91,11 @@ $( document ).ready( function() {
 				value: link
 			};
 
-			// metadata from discussiontools
-			if ( mw.dt ) {
-				try {
-					let sectionId = link.getAttribute( 'href' ).slice( 1 ); // remove the leading #
-					let headingEl = document.getElementById( sectionId );
+			try {
+				let sectionId = link.getAttribute( 'href' ).slice( 1 ); // remove the leading #
+				let headingEl = document.getElementById( sectionId );
+				if ( mw.dt ) {
+					// metadata from discussiontools
 					let metadataEl = headingEl.parentElement.querySelector( '.ext-discussiontools-init-section-bar' );
 					let metadata = [
 						metadataEl.querySelector( '.ext-discussiontools-init-section-timestampLabel' )?.textContent.trim(),
@@ -103,9 +103,17 @@ $( document ).ready( function() {
 						metadataEl.querySelector( '.ext-discussiontools-init-section-authorCountLabel' )?.textContent.trim()
 					];
 					item.description = metadata.join( ' · ' );
-				} catch ( e ) {
-					// couldn't find metadata, not a big deal
+				} else {
+					// get first bit of content after the heading
+					// TODO: don't add this for a heading immediately followed by a subheading
+					let contentEl = headingEl.parentElement.parentElement.querySelector( 'p' );
+					if ( contentEl ) {
+						item.description = contentEl.textContent.trim().substring( 0, 100 );
+						item.hideDescriptionOverflow = true;
+					}
 				}
+			} catch ( e ) {
+				// couldn't find metadata, not a big deal
 			}
 
 			// Maybe add: getting first bit of content ?
