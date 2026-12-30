@@ -120,12 +120,12 @@ $( document ).ready( function() {
 
 	}
 
-	mw.loader.using( '@wikimedia/codex' ).then( function( require ) {
+	const createPalette = function( require ) {
 		const Vue = require( 'vue' );
 		const Codex = require( '@wikimedia/codex' );
 		const mountPoint = document.body.appendChild( document.createElement( 'div' ) );
 		
-		Vue.createMwApp( {
+		return Vue.createMwApp( {
 			// TODO: remove the hacky inline styles and use CSS instead
 			template: `
 				<cdx-dialog class="command-palette-dialog"
@@ -234,26 +234,43 @@ $( document ).ready( function() {
 					this.menuItems = commandItems;
 					this.showDialog = true;
 				}
-			},
-			mounted() {
-				window.addEventListener('keydown', (e) => {
-					// make these work with Ctrl for Windows?
-
-					// Cmd + K
-					if ( ( e.metaKey || e.ctrlKey ) && e.key === 'k' ) {
-						this.showCommandPalette();
-					}
-
-					// Cmd + Shift + P	
-					if ( ( e.metaKey || e.ctrlKey ) && e.shiftKey && e.key === 'p' ) {
-						this.showCommandPalette();
-					}
-				});
 			}
 		} )
 		.component( 'cdx-dialog', Codex.CdxDialog )
 		.component( 'cdx-lookup', Codex.CdxLookup )
 		.mount( mountPoint );
-	} );
+	};
+
+	let palettePromise = null;
+
+	// Load Vue and Codex on the first use only. Later calls use the same palette.
+	const loadPalette = function() {
+		if ( !palettePromise ) {
+			palettePromise = mw.loader.using( '@wikimedia/codex' ).then( createPalette );
+			palettePromise.catch( function( error ) {
+				palettePromise = null; // allow a retry on the next key press
+				mw.log.error( 'Command palette failed to load', error );
+			} );
+		}
+		return palettePromise;
+	};
+
+	const openPalette = function() {
+		loadPalette().then( palette => palette.showCommandPalette() );
+	};
+
+	window.addEventListener('keydown', (e) => {
+		// make these work with Ctrl for Windows?
+
+		// Cmd + K
+		if ( ( e.metaKey || e.ctrlKey ) && e.key === 'k' ) {
+			openPalette();
+		}
+
+		// Cmd + Shift + P	
+		if ( ( e.metaKey || e.ctrlKey ) && e.shiftKey && e.key === 'p' ) {
+			openPalette();
+		}
+	});
 
 } );
