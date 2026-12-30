@@ -259,18 +259,21 @@ $( document ).ready( function() {
 		loadPalette().then( palette => palette.showCommandPalette() );
 	};
 
-	window.addEventListener('keydown', (e) => {
-		// make these work with Ctrl for Windows?
+	const isMac = /Mac|iPhone|iPad/.test( navigator.platform );
 
-		// Cmd + K
-		if ( ( e.metaKey || e.ctrlKey ) && e.key === 'k' ) {
-			openPalette();
+	window.addEventListener( 'keydown', ( e ) => {
+		// Let editors keep their own shortcut, e.g. "insert link" in VisualEditor
+		if ( e.defaultPrevented ) {
+			return;
 		}
 
-		// Cmd + Shift + P	
-		if ( ( e.metaKey || e.ctrlKey ) && e.shiftKey && e.key === 'p' ) {
+		// Cmd + K on Mac, Ctrl + K elsewhere
+		const hasModifier = isMac ? e.metaKey && !e.ctrlKey : e.ctrlKey && !e.metaKey;
+		// With Caps Lock, e.key can be upper case. Autofill can send events without a key.
+		if ( hasModifier && !e.shiftKey && !e.altKey && e.key?.toLowerCase() === 'k' ) {
+			e.preventDefault(); // stop the browser's own shortcut
 			openPalette();
 		}
-	});
+	} );
 
 } );

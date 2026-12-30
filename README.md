@@ -6,7 +6,7 @@ Load with
 mw.loader.load( 'https://en.wikipedia.org/w/index.php?title=User:The_wub/commandPalette.js&action=raw&ctype=text/javascript' );
 ```
 
-Then hit `Cmd+Shift+P`
+Then hit `Cmd+K` on Mac, or `Ctrl+K` on Windows and Linux
 
 # Features
 
@@ -17,6 +17,5 @@ Then hit `Cmd+Shift+P`
 
 # TODO
 
-- decide on best keyboard shortcut to work across different browsers / operating systems
 - have the top item be automatically highlighted
 - support other skins than Vector
